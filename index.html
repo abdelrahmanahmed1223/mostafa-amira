@@ -205,7 +205,8 @@ footer small{display:block;font-family:'Cairo';font-size:12px;color:#b3a285;marg
 
 <div id="lightbox"><span class="x">×</span><img id="lbimg" alt=""></div>
 
-<audio id="bgm" src="https://github.com/abdelrahmanahmed1223/mostafa-amira/releases/download/v1/10-music-loop.mp3" loop preload="auto"></audio>
+<audio id="bgm" loop preload="auto" playsinline webkit-playsinline></audio>
+<script src="bgm-data.js"></script>
 <button class="mbtn" id="mbtn" aria-label="تشغيل الموسيقى"><span class="ic">&#9835;</span><span>شغّل الموسيقى</span></button>
 
 <script>
@@ -254,6 +255,8 @@ addEventListener('pointerdown',function(ev){
 
 /* ===== music: starts on the first touch (iPhone/Android safe), button pauses ===== */
 var audio=document.getElementById('bgm'),mb=document.getElementById('mbtn');
+(function(){try{var b=atob(window.BGM_B64),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);audio.src=URL.createObjectURL(new Blob([u],{type:'audio/mpeg'}))}catch(e){audio.src='data:audio/mpeg;base64,'+window.BGM_B64}audio.load()})();
+audio.addEventListener('error',function(){if(audio.src.indexOf('data:')!==0){audio.src='data:audio/mpeg;base64,'+window.BGM_B64;audio.load()}});
 function setM(on){mb.classList.toggle('on',on);mb.innerHTML=on?'<span class="ic">&#10074;&#10074;</span><span>إيقاف الموسيقى</span>':'<span class="ic">&#9835;</span><span>شغّل الموسيقى</span>';mb.setAttribute('aria-label',on?'إيقاف الموسيقى':'تشغيل الموسيقى');}
 audio.addEventListener('play',function(){setM(true)});
 audio.addEventListener('pause',function(){setM(false)});
