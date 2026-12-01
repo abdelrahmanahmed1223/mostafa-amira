@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>دعوة زفاف | مصطفى و أميره</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#c9a45c;--gold2:#e8d3a1;--gold3:#f4e7c8;--ink:#2b2118;--bg:#fbf6ee;--rose:#a8566a;--night:#241a10}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',Tahoma,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
+::selection{background:var(--gold2)}
+
+/* ===== opening envelope ===== */
+#gate{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 50% 20%,#3a2c1a,#1a120a 75%);transition:opacity 1s,visibility 1s;padding:20px}
+#gate.open{opacity:0;visibility:hidden}
+#gate .ring{width:150px;height:150px;border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:56px;margin-bottom:26px;box-shadow:0 0 0 10px rgba(201,164,92,.12),0 0 60px rgba(201,164,92,.35);animation:pulse 2.2s infinite;cursor:pointer;background:rgba(201,164,92,.08)}
+#gate h1{font-family:'Amiri',serif;color:var(--gold2);font-size:clamp(30px,8vw,44px);margin-bottom:8px}
+#gate p{color:#b9a377;font-size:17px;margin-bottom:30px}
+#gate .hint{color:#8a744e;font-size:13px;margin-top:26px;animation:bob 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 22px rgba(201,164,92,.04),0 0 90px rgba(201,164,92,.5)}}
+@keyframes bob{50%{transform:translateY(6px)}}
+
+/* ===== hero ===== */
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px;position:relative;background:radial-gradient(circle at 50% 0,#fff 0,#f6ead6 60%,#ecd9b6 100%);overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;inset:14px;border:1px solid var(--gold);border-radius:18px;pointer-events:none}
+.hero:after{inset:20px;border-color:var(--gold2)}
+.bismillah{font-family:'Amiri',serif;font-size:22px;color:var(--gold);margin-bottom:22px;opacity:0;animation:up 1s .2s forwards}
+.inv-line{font-size:17px;line-height:2;color:#6a5638;max-width:430px;opacity:0;animation:up 1s .45s forwards}
+.inv-line b{color:var(--rose)}
+.names{font-family:'Amiri',serif;font-size:clamp(52px,15vw,92px);line-height:1.2;color:var(--ink);opacity:0;animation:up 1s .75s forwards}
+.names span{display:block;color:var(--gold);font-size:.42em;margin:0}
+.date{margin-top:24px;font-size:20px;font-weight:700;color:var(--rose);opacity:0;animation:up 1s 1s forwards}
+.hero .cta{margin-top:22px;opacity:0;animation:up 1s 1.25s forwards}
+.scroll{position:absolute;bottom:30px;font-size:14px;color:#9a8764;animation:bob 2s infinite}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+.btn{display:inline-block;margin-top:14px;padding:13px 30px;border-radius:30px;background:linear-gradient(135deg,#d8b571,#b98c3e);color:#fff;text-decoration:none;font-weight:700;font-size:16px;border:0;cursor:pointer;font-family:inherit;box-shadow:0 8px 20px rgba(185,140,62,.4);transition:transform .2s}
+.btn:active{transform:scale(.94)}
+.btn.alt{background:transparent;color:var(--gold);border:1.5px solid var(--gold);box-shadow:none}
+
+section{padding:70px 22px;max-width:680px;margin:auto;text-align:center;position:relative}
+h2{font-family:'Amiri',serif;font-size:36px;color:var(--gold);margin-bottom:10px}
+.line{width:70px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto 26px}
+p.lead{font-size:18px;line-height:2;color:#4a3d2e}
+.reveal{opacity:0;transform:translateY(28px);transition:all .9s}
+.reveal.on{opacity:1;transform:none}
+
+/* ===== countdown ===== */
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.count div{background:#fff;border:1px solid var(--gold2);border-radius:16px;padding:18px 4px;box-shadow:0 6px 18px rgba(201,164,92,.15)}
+.count b{display:block;font-size:32px;color:var(--rose);font-family:'Amiri',serif;font-variant-numeric:tabular-nums}
+.count small{font-size:13px;color:#7a6850}
+
+/* ===== families ===== */
+.fams{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:520px){.fams{grid-template-columns:1fr}}
+.fam{background:#fff;border:1px solid var(--gold2);border-radius:18px;padding:24px 16px;box-shadow:0 8px 24px rgba(0,0,0,.05)}
+.fam .ic{font-size:34px;margin-bottom:8px}
+.fam h3{font-family:'Amiri',serif;font-size:22px;color:var(--ink);margin-bottom:6px}
+.fam p{font-size:16px;line-height:1.9;color:#5a4a37}
+.fam .who{font-size:13px;color:#a08a5e;letter-spacing:1px;margin-bottom:8px;font-weight:700}
+
+/* ===== gallery ===== */
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.gal img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:16px;border:3px solid #fff;box-shadow:0 10px 26px rgba(0,0,0,.14);cursor:pointer;transition:transform .35s;display:block}
+.gal img:hover{transform:scale(1.03) rotate(-.6deg)}
+#lightbox{position:fixed;inset:0;z-index:150;background:rgba(20,14,8,.93);display:none;align-items:center;justify-content:center;padding:24px;cursor:pointer}
+#lightbox.show{display:flex}
+#lightbox img{max-width:94vw;max-height:88vh;border-radius:14px;border:3px solid var(--gold);box-shadow:0 0 80px rgba(201,164,92,.4)}
+#lightbox .x{position:absolute;top:16px;left:18px;color:#fff;font-size:34px;font-family:'Cairo'}
+
+/* ===== details cards ===== */
+.card{background:#fff;border:1px solid var(--gold2);border-radius:18px;padding:26px 20px;box-shadow:0 8px 24px rgba(0,0,0,.05);margin-bottom:16px}
+.card h3{font-size:20px;margin-bottom:8px;color:var(--ink)}
+.card p{font-size:17px;line-height:1.9;color:#5a4a37}
+
+/* ===== timeline ===== */
+.timeline{position:relative;margin:20px 0;padding-right:30px;text-align:right;max-width:430px;margin-inline:auto}
+.timeline:before{content:"";position:absolute;right:8px;top:6px;bottom:6px;width:2px;background:var(--gold2)}
+.timeline div{position:relative;margin-bottom:22px;font-size:17px}
+.timeline div:before{content:"";position:absolute;right:-29px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(201,164,92,.2)}
+.timeline b{color:var(--rose);display:block}
+
+/* ===== wishes ===== */
+form{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+input,textarea,select{padding:14px;border-radius:12px;border:1px solid var(--gold2);font-family:inherit;font-size:16px;background:#fff;text-align:right;resize:none}
+.thanks{display:none;margin-top:14px;color:var(--rose);font-size:18px;font-weight:700}
+#wishes{margin-top:20px;display:flex;flex-direction:column;gap:8px}
+#wishes div{background:var(--gold3);border-radius:12px;padding:10px 16px;font-size:15px;color:#5a4a37;animation:up .6s}
+
+footer{padding:46px 20px 60px;text-align:center;font-family:'Amiri',serif;font-size:24px;color:var(--gold);background:linear-gradient(180deg,var(--bg),#f3e4c6)}
+footer small{display:block;font-family:'Cairo';font-size:12px;color:#b3a285;margin-top:14px}
+
+/* ===== petals + hearts + sparkles ===== */
+.petals{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+.petals i{position:absolute;top:-20px;width:10px;height:14px;background:var(--gold2);border-radius:60% 0 60% 0;opacity:.7;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.heart{position:fixed;z-index:120;pointer-events:none;font-size:20px;animation:heartup 1.4s ease-out forwards}
+@keyframes heartup{from{opacity:1;transform:translateY(0) scale(.6)}to{opacity:0;transform:translateY(-120px) scale(1.4) rotate(20deg)}}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:110}
+
+.mbtn{position:fixed;bottom:18px;left:18px;z-index:210;height:60px;padding:0 20px 0 22px;border-radius:30px;border:2px solid #c9a24b;background:rgba(255,248,235,.97);color:#8a6a1f;font-family:'Cairo',sans-serif;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25);display:flex;align-items:center;gap:10px;animation:mpulse 1.8s infinite}
+.mbtn .ic{font-size:26px;line-height:1}
+.mbtn.on{background:#c9a24b;color:#fff;animation:none}
+@keyframes mpulse{0%{box-shadow:0 0 0 0 rgba(201,164,92,.7),0 6px 20px rgba(0,0,0,.25)}70%{box-shadow:0 0 0 16px rgba(201,164,92,0),0 6px 20px rgba(0,0,0,.25)}100%{box-shadow:0 0 0 0 rgba(201,164,92,0),0 6px 20px rgba(0,0,0,.25)}}
+</style>
+</head>
+<body>
+
+<div id="gate">
+  <div class="ring" id="openBtn">💌</div>
+  <h1>دعوة زفاف</h1>
+  <p>مصطفى &amp; أميره</p>
+  <div class="hint">اضغط على الظرف عشان تفتح الدعوة</div>
+</div>
+
+<div class="petals" id="petals"></div>
+<canvas id="fx"></canvas>
+
+<div class="hero">
+  <div class="bismillah">بسم الله الرحمن الرحيم</div>
+  <div class="inv-line">تتشرف <b>عائلة مواجل آل الأسمر</b> و <b>عائلة الفشخري</b><br>بدعوتكم لحضور حفل زفاف</div>
+  <div class="names">مصطفى<span>&amp;</span>أميره</div>
+  <div class="date">الثلاثاء ١٥ ديسمبر ٢٠٢٦</div>
+  <div class="cta"><a class="btn" href="#details">تفاصيل الفرح ⌄</a></div>
+  <div class="scroll">اسحب لتحت ⌄</div>
+</div>
+
+<section class="reveal">
+  <h2>أهلاً بيكم</h2><div class="line"></div>
+  <p class="lead">على أجنحة الفرح نطير بكم إلى ليلة العمر، وجودكم بيننا هو أجمل هدية، وبدعواتكم تكتمل فرحتنا.</p>
+</section>
+
+<section class="reveal">
+  <h2>العائلتان</h2><div class="line"></div>
+  <div class="fams">
+    <div class="fam"><div class="ic">🤵</div><div class="who">أهل العريس</div><h3>عائلة مواجل آل الأسمر</h3><p>يتقدمون بخالص الشكر لكل من يشاركهم فرحتهم</p></div>
+    <div class="fam"><div class="ic">👰</div><div class="who">أهل العروسة</div><h3>عائلة الفشخري</h3><p>والد العروسة: جلال الريس<br>يرحبون بكم أجمل ترحيب</p></div>
+  </div>
+</section>
+
+<section class="reveal">
+  <h2>عريسنا مصطفى</h2><div class="line"></div>
+  <div class="gal">
+    <img src="27-groom1.jpg" alt="مصطفى" loading="lazy">
+    <img src="40-groom2.jpg" alt="مصطفى" loading="lazy">
+    <img src="41-groom3.jpg" alt="مصطفى" loading="lazy">
+    <img src="42-groom4.jpg" alt="مصطفى" loading="lazy">
+  </div>
+</section>
+
+<section class="reveal">
+  <h2>فاضل على الفرح</h2><div class="line"></div>
+  <div class="count">
+    <div><b id="d">٠</b><small>يوم</small></div>
+    <div><b id="h">٠</b><small>ساعة</small></div>
+    <div><b id="m">٠</b><small>دقيقة</small></div>
+    <div><b id="s">٠</b><small>ثانية</small></div>
+  </div>
+</section>
+
+<section class="reveal" id="details">
+  <h2>تفاصيل الفرح</h2><div class="line"></div>
+  <div class="card"><h3>📅 الميعاد</h3><p>الثلاثاء ١٥ ديسمبر ٢٠٢٦<br>من الساعة ٥:٠٠ مساءً</p></div>
+  <div class="card"><h3>📍 المكان</h3><p>قاعة جنة الأحلام<br>النواميس، البداري، أسيوط</p>
+    <a class="btn" id="mapsBtn" href="https://www.google.com/maps/search/?api=1&query=27.012779%2C31.3918608" target="_blank" rel="noopener">📍 افتح اللوكيشن</a></div>
+</section>
+
+<section class="reveal">
+  <h2>برنامج الليلة</h2><div class="line"></div>
+  <div class="timeline">
+    <div><b>٥:٠٠ م</b>استقبال الضيوف</div>
+    <div><b>٦:٣٠ م</b>دخول العروسين والزفة</div>
+    <div><b>٨:٠٠ م</b>العشاء</div>
+    <div><b>١٠:٠٠ م</b>التورتة والصور التذكارية</div>
+  </div>
+</section>
+
+<section class="reveal">
+  <h2>قولولنا مبارك 💐</h2><div class="line"></div>
+  <p class="lead">اكتب اسمك وتهنئتك للعروسين، وهتظهر هنا على طول.</p>
+  <form id="wish">
+    <input required placeholder="اسمك" id="wname" maxlength="30">
+    <textarea required placeholder="تهنئتك للعروسين…" id="wtext" rows="2" maxlength="140"></textarea>
+    <button class="btn" type="submit">ابعت التهنئة 🎉</button>
+  </form>
+  <div class="thanks" id="thanks">ربنا يسعدك زي ما أسعدتنا ❤️</div>
+  <div id="wishes"></div>
+</section>
+
+<section class="reveal closing">
+  <div class="line"></div>
+  <p class="lead" style="font-family:'Amiri',serif;font-size:26px;color:var(--rose)">هنزيد فرحتنا بوجودكم 🤍</p>
+  <p class="lead" style="margin-top:10px">حضوركم هو أجمل هدية، وربنا يجمعنا دايمًا على الخير والفرحة. في انتظاركم بكل حب.</p>
+</section>
+
+<footer>
+  مصطفى &amp; أميره
+  <small>١٥ ديسمبر ٢٠٢٦ — قاعة جنة الأحلام، النواميس، البداري</small>
+</footer>
+
+<div id="lightbox"><span class="x">×</span><img id="lbimg" alt=""></div>
+
+<audio id="bgm" src="45-music.mp3" loop preload="none"></audio>
+<button class="mbtn" id="mbtn" aria-label="تشغيل الموسيقى"><span class="ic">&#9835;</span><span>شغّل الموسيقى</span></button>
+
+<script>
+(function(){
+var ar=function(n){return String(n).replace(/\d/g,function(x){return '٠١٢٣٤٥٦٧٨٩'[x]})};
+
+/* ===== countdown: 15 Dec 2026, 5pm Cairo ===== */
+var target=new Date('2026-12-15T17:00:00+02:00').getTime();
+function tick(){var t=Math.max(0,target-Date.now());var s=Math.floor(t/1000);
+  document.getElementById('d').textContent=ar(Math.floor(s/86400));
+  document.getElementById('h').textContent=ar(Math.floor(s%86400/3600));
+  document.getElementById('m').textContent=ar(Math.floor(s%3600/60));
+  document.getElementById('s').textContent=ar(s%60);}
+tick();setInterval(tick,1000);
+
+/* ===== reveal on scroll ===== */
+var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.classList.add('on')})},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+
+/* ===== falling petals ===== */
+var p=document.getElementById('petals');
+for(var i=0;i<16;i++){var e=document.createElement('i');e.style.right=Math.random()*100+'%';e.style.animationDuration=(8+Math.random()*9)+'s';e.style.animationDelay=(-Math.random()*12)+'s';p.appendChild(e)}
+
+/* ===== confetti canvas ===== */
+var cv=document.getElementById('fx'),cx=cv.getContext('2d'),parts=[];
+function size(){cv.width=innerWidth;cv.height=innerHeight}size();addEventListener('resize',size);
+function burst(x,y,n){var cols=['#c9a45c','#e8d3a1','#a8566a','#ffffff','#d8b571'];
+  for(var i=0;i<n;i++)parts.push({x:x,y:y,vx:(Math.random()-.5)*10,vy:-Math.random()*11-3,g:.28,s:Math.random()*7+3,c:cols[i%cols.length],r:Math.random()*6.3,vr:(Math.random()-.5)*.3,l:90+Math.random()*40});}
+(function loop(){cx.clearRect(0,0,cv.width,cv.height);
+  parts=parts.filter(function(o){return o.l>0&&o.y<cv.height+30});
+  parts.forEach(function(o){o.x+=o.vx;o.y+=o.vy;o.vy+=o.g;o.r+=o.vr;o.l--;
+    cx.save();cx.translate(o.x,o.y);cx.rotate(o.r);cx.globalAlpha=Math.min(1,o.l/40);cx.fillStyle=o.c;cx.fillRect(-o.s/2,-o.s/2,o.s,o.s*.6);cx.restore()});
+  requestAnimationFrame(loop)})();
+
+/* ===== floating hearts on tap ===== */
+var HEARTS=['❤️','💛','🤍','✨','💐'];
+addEventListener('pointerdown',function(ev){
+  if(ev.target.closest('a,button,input,textarea,select,form,#lightbox,#gate'))return;
+  for(var i=0;i<4;i++){var h=document.createElement('div');h.className='heart';
+    h.textContent=HEARTS[Math.floor(Math.random()*HEARTS.length)];
+    h.style.left=(ev.clientX+(Math.random()-.5)*50)+'px';h.style.top=(ev.clientY+(Math.random()-.5)*30)+'px';
+    h.style.animationDelay=(i*0.08)+'s';document.body.appendChild(h);
+    setTimeout(function(el){el.remove()}.bind(null,h),1600)}
+  burst(ev.clientX,ev.clientY,14);
+});
+
+/* ===== music: autoplay attempt, fallback to first interaction ===== */
+var audio=document.getElementById('bgm'),mb=document.getElementById('mbtn');
+audio.preload='auto';
+function setM(on){mb.classList.toggle('on',on);mb.innerHTML=on?'<span class="ic">&#10074;&#10074;</span><span>إيقاف الموسيقى</span>':'<span class="ic">&#9835;</span><span>شغّل الموسيقى</span>';mb.setAttribute('aria-label',on?'إيقاف الموسيقى':'تشغيل الموسيقى');}
+audio.addEventListener('play',function(){setM(true)});
+audio.addEventListener('pause',function(){setM(false)});
+var userPaused=false;
+function tryPlay(){if(userPaused||!audio.paused)return;var r=audio.play();if(r&&r.catch)r.catch(function(){})}
+tryPlay();
+['pointerdown','touchstart','click','keydown','scroll','wheel'].forEach(function(ev){
+  addEventListener(ev,function h(e){if(e.target&&e.target.closest&&e.target.closest('#mbtn'))return;tryPlay();if(!audio.paused){['pointerdown','touchstart','click','keydown','scroll','wheel'].forEach(function(e2){removeEventListener(e2,h,true)})}},{capture:true,passive:true});
+});
+mb.addEventListener('click',function(e){e.stopPropagation();if(audio.paused){userPaused=false;audio.play().catch(function(){})}else{userPaused=true;audio.pause()}});
+document.getElementById('openBtn').addEventListener('click',function(){
+  document.getElementById('gate').classList.add('open');
+  tryPlay();
+  setTimeout(function(){burst(innerWidth/2,innerHeight*.3,80);burst(innerWidth*.25,innerHeight*.5,50);burst(innerWidth*.75,innerHeight*.5,50)},250);
+});
+
+/* ===== lightbox ===== */
+var lb=document.getElementById('lightbox'),li=document.getElementById('lbimg');
+document.querySelectorAll('.gal img').forEach(function(im){im.addEventListener('click',function(){li.src=im.src;lb.classList.add('show')})});
+lb.addEventListener('click',function(){lb.classList.remove('show')});
+
+/* ===== wishes ===== */
+var wl=document.getElementById('wishes');
+try{(JSON.parse(localStorage.getItem('ma_wishes')||'[]')).forEach(function(w){addWish(w.n,w.t,false)})}catch(e){}
+function addWish(n,t,save){var d=document.createElement('div');d.textContent=n+': '+t;wl.prepend(d);
+  if(save){try{var a=JSON.parse(localStorage.getItem('ma_wishes')||'[]');a.unshift({n:n,t:t});localStorage.setItem('ma_wishes',JSON.stringify(a.slice(0,30)))}catch(e){}}}
+document.getElementById('wish').addEventListener('submit',function(ev){ev.preventDefault();
+  var n=document.getElementById('wname').value.trim(),t=document.getElementById('wtext').value.trim();
+  if(!n||!t)return;addWish(n,t,true);
+  document.getElementById('thanks').style.display='block';this.reset();
+  burst(innerWidth/2,innerHeight/2,90);
+});
+})();
+</script>
+</body>
+</html>
