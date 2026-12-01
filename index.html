@@ -122,7 +122,7 @@ footer small{display:block;font-family:'Cairo';font-size:12px;color:#b3a285;marg
 
 <div class="hero">
   <div class="bismillah">بسم الله الرحمن الرحيم</div>
-  <div class="inv-line">تتشرف <b>عائلة مواجل آل الأسمر</b> و <b>عائلة الفشخري</b><br>بدعوتكم لحضور حفل زفاف</div>
+  <div class="inv-line">تتشرف <b>عائلة مواجر آل الأسمر</b> و <b>عائلة الفشخري</b><br>بدعوتكم لحضور حفل زفاف</div>
   <div class="names">مصطفى<span>&amp;</span>أميره</div>
   <div class="date">الثلاثاء ١٥ ديسمبر ٢٠٢٦</div>
   <div class="cta"><a class="btn" href="#details">تفاصيل الفرح ⌄</a></div>
@@ -137,7 +137,7 @@ footer small{display:block;font-family:'Cairo';font-size:12px;color:#b3a285;marg
 <section class="reveal">
   <h2>العائلتان</h2><div class="line"></div>
   <div class="fams">
-    <div class="fam"><div class="ic">🤵</div><div class="who">أهل العريس</div><h3>عائلة مواجل آل الأسمر</h3><p>يتقدمون بخالص الشكر لكل من يشاركهم فرحتهم</p></div>
+    <div class="fam"><div class="ic">🤵</div><div class="who">أهل العريس</div><h3>عائلة مواجر آل الأسمر</h3><p>يتقدمون بخالص الشكر لكل من يشاركهم فرحتهم</p></div>
     <div class="fam"><div class="ic">👰</div><div class="who">أهل العروسة</div><h3>عائلة الفشخري</h3><p>والد العروسة: جلال الريس<br>يرحبون بكم أجمل ترحيب</p></div>
   </div>
 </section>
@@ -200,11 +200,15 @@ footer small{display:block;font-family:'Cairo';font-size:12px;color:#b3a285;marg
 <footer>
   مصطفى &amp; أميره
   <small>١٥ ديسمبر ٢٠٢٦ — قاعة جنة الأحلام، النواميس، البداري</small>
+  <small>الموسيقى: Ibn Al-Noor, Kevin MacLeod (incompetech.com), رخصة CC BY 4.0</small>
 </footer>
 
 <div id="lightbox"><span class="x">×</span><img id="lbimg" alt=""></div>
 
-<audio id="bgm" src="45-music.mp3" loop preload="none"></audio>
+<audio id="bgm" loop preload="auto">
+  <source src="music.m4a" type="audio/mp4">
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
 <button class="mbtn" id="mbtn" aria-label="تشغيل الموسيقى"><span class="ic">&#9835;</span><span>شغّل الموسيقى</span></button>
 
 <script>
@@ -251,18 +255,24 @@ addEventListener('pointerdown',function(ev){
   burst(ev.clientX,ev.clientY,14);
 });
 
-/* ===== music: autoplay attempt, fallback to first interaction ===== */
+/* ===== music: starts on the first touch (iPhone/Android safe), button pauses ===== */
 var audio=document.getElementById('bgm'),mb=document.getElementById('mbtn');
-audio.preload='auto';
 function setM(on){mb.classList.toggle('on',on);mb.innerHTML=on?'<span class="ic">&#10074;&#10074;</span><span>إيقاف الموسيقى</span>':'<span class="ic">&#9835;</span><span>شغّل الموسيقى</span>';mb.setAttribute('aria-label',on?'إيقاف الموسيقى':'تشغيل الموسيقى');}
 audio.addEventListener('play',function(){setM(true)});
 audio.addEventListener('pause',function(){setM(false)});
 var userPaused=false;
-function tryPlay(){if(userPaused||!audio.paused)return;var r=audio.play();if(r&&r.catch)r.catch(function(){})}
+function tryPlay(){if(userPaused||!audio.paused)return;try{var r=audio.play();if(r&&r.catch)r.catch(function(){})}catch(e){}}
 tryPlay();
-['pointerdown','touchstart','click','keydown','scroll','wheel'].forEach(function(ev){
-  addEventListener(ev,function h(e){if(e.target&&e.target.closest&&e.target.closest('#mbtn'))return;tryPlay();if(!audio.paused){['pointerdown','touchstart','click','keydown','scroll','wheel'].forEach(function(e2){removeEventListener(e2,h,true)})}},{capture:true,passive:true});
-});
+var GEST=['pointerdown','touchstart','touchend','click','keydown'];
+function teardown(){GEST.forEach(function(e2){removeEventListener(e2,unlock,true)})}
+function unlock(e){
+  if(e&&e.target&&e.target.closest&&e.target.closest('#mbtn'))return;
+  if(userPaused){teardown();return}
+  tryPlay();
+  if(!audio.paused)teardown();
+}
+GEST.forEach(function(ev){addEventListener(ev,unlock,{capture:true,passive:true})});
+document.addEventListener('visibilitychange',function(){if(!document.hidden)tryPlay()});
 mb.addEventListener('click',function(e){e.stopPropagation();if(audio.paused){userPaused=false;audio.play().catch(function(){})}else{userPaused=true;audio.pause()}});
 document.getElementById('openBtn').addEventListener('click',function(){
   document.getElementById('gate').classList.add('open');
